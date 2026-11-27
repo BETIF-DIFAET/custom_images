@@ -17,6 +17,7 @@ RUN --mount=type=bind,source=packages,target=/tmp/packages,readonly \
         boost-python3 \
         jq \
         procps \
+        glibc-langpack-en \
     && dnf -y install \
         python3-igwn-auth-utils \
         htgettoken \
