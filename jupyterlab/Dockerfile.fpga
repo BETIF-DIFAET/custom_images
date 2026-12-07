@@ -4,6 +4,10 @@ ARG XRT_RPM=xrt_202620.2.26.0_9.8-x86_64-xrt.rpm
 ARG XRT_VERSION=2.26.0
 ARG KERNEL_VERSION=5.14.0-687.20.1.el9_8.x86_64
 
+ENV XILINX_XRT=/opt/xilinx/xrt
+ENV PATH="${XILINX_XRT}/bin:${PATH}"
+
+
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Keep all RPM/DNF mutations in one layer. BuildKit bind mounts prevent the
@@ -83,6 +87,9 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
     rm -rf /tmp/xilinx-platforms; \
     dnf clean all; \
     rm -rf /var/cache/dnf
+
+RUN printf '%s\n' "${XILINX_XRT}/lib" > /etc/ld.so.conf.d/xilinx-xrt.conf \
+    && ldconfig
 
 WORKDIR /
 
