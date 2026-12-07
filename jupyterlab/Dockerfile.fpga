@@ -139,10 +139,14 @@ COPY ./singularity-kernel/ /opt/conda/share/jupyter/kernels/singularity-kernel/
 COPY ./singularity-kernel-ROOT/ /opt/conda/share/jupyter/kernels/singularity-kernel-ROOT/
 COPY ./singularity-kernel-wdf/ /opt/conda/share/jupyter/kernels/singularity-kernel-wdf/
 COPY ./singularity-kernel-igwn/ /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/
+COPY ./singularity-kernel-workshop/ /opt/conda/share/jupyter/kernels/singularity-kernel-workshop/
+
 RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel/ \
     && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-ROOT/ \
     && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-wdf/ \
-    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/ \
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-workshop/
+
 
 COPY ./config/rucio.cfg /opt/rucio/etc/rucio.cfg
 

@@ -96,14 +96,19 @@ RUN ln -s /cvmfs/grid.cern.ch/etc/grid-security/vomsdir/ /etc/grid-security/
 RUN ln -s /cvmfs/grid.cern.ch/etc/grid-security/certificates/ /etc/grid-security/
 
 COPY ./config/jupyter_notebook_config.json /opt/conda/etc/jupyter/jupyter_notebook_config.json
+
 COPY ./singularity-kernel/ /opt/conda/share/jupyter/kernels/singularity-kernel/
-RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel/
 COPY ./singularity-kernel-ROOT/ /opt/conda/share/jupyter/kernels/singularity-kernel-ROOT/
-RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-ROOT/ 
 COPY ./singularity-kernel-wdf/ /opt/conda/share/jupyter/kernels/singularity-kernel-wdf/
-RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-wdf/ 
 COPY ./singularity-kernel-igwn/ /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/
-RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/
+COPY ./singularity-kernel-workshop/ /opt/conda/share/jupyter/kernels/singularity-kernel-workshop/
+
+RUN jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel/ \
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-ROOT/ \
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-wdf/ \
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-igwn/ \
+    && jupyter kernelspec install /opt/conda/share/jupyter/kernels/singularity-kernel-workshop/
+
 
 COPY ./config/rucio.cfg /opt/rucio/etc/rucio.cfg
 
