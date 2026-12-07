@@ -7,14 +7,14 @@
     "-B",
     "/opt/workspace:/opt/workspace",
     "--cleanenv",
-    "/opt/workspace/shared/kernel-hls4ml:latest",
-    "/opt/conda/envs/kernel/bin/python3",
+    "/opt/workspace/shared/kernel-hls4ml.sif",
+    "/opt/conda/envs/hls4ml-env/bin/python3",
     "-m",
     "ipykernel",
     "-f",
     "{connection_file}"
   ],
-  "display_name": "Singularity kernel - Workshop",
+  "display_name": "Workshop - Hls4ML Kernel",
   "language": "python",
   "metadata": {
     "template": {
@@ -28,7 +28,7 @@
           "/opt/workspace:/opt/workspace",
           "--cleanenv",
           "{singularity_image}",
-          "/opt/conda/envs/kernel/bin/python3",
+          "/opt/conda/envs/hls4ml-env/bin/python3",
           "-m",
           "ipykernel",
           "-f",
@@ -40,7 +40,7 @@
         "singularity_image": {
           "type": "string",
           "title": "Configure singularity image to load the kernel from",
-          "default": "/opt/workspace/shared/kernel-hls4ml:latest"
+          "default": "/opt/workspace/shared/kernel-hls4ml.sif"
         }
     }
   }
