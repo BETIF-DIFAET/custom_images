@@ -20,6 +20,7 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
         python3-devel \
         boost-python3 \
         jq \
+        glibc-langpack-en \
         procps; \
     dnf install -y https://repo.osg-htc.org/osg/25-main/osg-25-main-el9-release-latest.rpm; \
     curl -fsSL \
@@ -33,6 +34,14 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
         gwdatafind \
         pelican; \
     xargs -r dnf -y install < /tmp/packages; \
+    if ! dnf install -y "kernel-devel-${KERNEL_VERSION}"; then \
+        dnf --repofrompath=almalinux-9.8-vault,https://vault.almalinux.org/9.8/AppStream/x86_64/os/ \
+            --setopt=almalinux-9.8-vault.includepkgs=kernel-devel \
+            --setopt=almalinux-9.8-vault.gpgcheck=1 \
+            --setopt=almalinux-9.8-vault.gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-9 \
+            install -y "kernel-devel-${KERNEL_VERSION}"; \
+    fi; \
+    test -f "/usr/src/kernels/${KERNEL_VERSION}/Makefile"; \
     dnf install -y \
         dkms \
         perl \
@@ -42,7 +51,6 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
         elfutils-libelf-devel \
         openssl-devel \
         kernel-headers \
-        "kernel-devel-${KERNEL_VERSION}" \
         "/tmp/${XRT_RPM}"; \
     SOURCE_FILE="/usr/src/xrt-${XRT_VERSION}/driver/xocl/lib/libqdma/QDMA/linux-kernel/driver/libqdma/qdma_mbox.c"; \
     test -f "${SOURCE_FILE}"; \
@@ -63,6 +71,9 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
     cd /tmp/xilinx-platforms; \
     curl -fsSLO https://download.amd.com/opendownload/xlnx/xilinx-u55c-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     curl -fsSLO https://download.amd.com/opendownload/xlnx/xilinx-u250-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
+    curl -fsSL \
+    -o 'xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm' \
+    'https://amd-ax-dlf.entitlenow.com/dl/ul/2022/04/27/R210582066/xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm?hash=dNXV7Xfevd_IUhPo60WoyA&expires=1796670661&filename=xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm'; \
     tar -xzf xilinx-u55c-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     tar -xzf xilinx-u250-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     rm -f ./*.tar.gz; \
