@@ -73,7 +73,7 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
     curl -fsSLO https://download.amd.com/opendownload/xlnx/xilinx-u250-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     curl -fsSL \
     -o 'xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm' \
-    'https://amd-ax-dlf.entitlenow.com/dl/ul/2022/04/27/R210582066/xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm?hash=dNXV7Xfevd_IUhPo60WoyA&expires=1796670661&filename=xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm'; \
+    'https://amd-ax-dl.entitlenow.com/dl/ul/2022/04/27/R210582066/xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm?hash=EmXLOqBK7_xcraNbNjE8-A&expires=1796841712&filename=xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm'; \
     tar -xzf xilinx-u55c-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     tar -xzf xilinx-u250-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
     rm -f ./*.tar.gz; \
