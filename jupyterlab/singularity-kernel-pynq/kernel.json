@@ -10,7 +10,7 @@
     "/opt/xilinx/xrt:/opt/xilinx/xrt:ro",
     "--cleanenv",
     "--env",
-    "iPYTHONPATH=/opt/workspace/shared/pynq-xrt226/python:/opt/workspace/shared/pyxrt310",
+    "PYTHONPATH=/opt/workspace/shared/pynq-xrt226/python:/opt/workspace/shared/pyxrt310",
     "/opt/workspace/shared/kernel-pynq.sif",
     "/opt/conda/envs/fpga-env/bin/python3",
     "-m",
