@@ -2,6 +2,7 @@
   "argv": [
     "singularity",
     "exec",
+    "--nv",
     "-B",
     "/cvmfs:/cvmfs",
     "-B",
