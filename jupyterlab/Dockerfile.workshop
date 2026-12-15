@@ -74,6 +74,7 @@ RUN --mount=type=bind,source=${XRT_RPM},target=/tmp/${XRT_RPM},readonly \
     curl -fsSL \
     -o 'xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm' \
     'https://amd-ax-dlf.entitlenow.com/dl/ul/2022/04/27/R210582066/xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm?hash=rxmZY6_hf7yCEINJbZi5aQ&expires=1797373583&filename=xilinx-u55c-gen3x16-xdma-3-202210-1-dev-1-3514517.noarch.rpm'; \
+    curl -fsSL \
     -o 'xilinx-u250-gen3x16-xdma-4.1-202210-1-dev-1-3512975.noarch.rpm' \
     'https://amd-ax-dlf.entitlenow.com/dl/ul/2022/04/27/R210582079/xilinx-u250-gen3x16-xdma-4.1-202210-1-dev-1-3512975.noarch.rpm?hash=nuaXa1Z87xcm5Zq9397Cjw&expires=1797373730&filename=xilinx-u250-gen3x16-xdma-4.1-202210-1-dev-1-3512975.noarch.rpm'; \
     tar -xzf xilinx-u55c-gen3x16-xdma_2024.1_2024_0522_2343-noarch.rpm.tar.gz; \
